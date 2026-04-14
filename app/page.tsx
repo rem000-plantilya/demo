@@ -1,25 +1,46 @@
 import Image from "next/image";
-import Banner from "./components/banner/page";
-import CategoriesSection from "./components/categories/page";
-import FeaturedProducts from "./components/features/page";
-import NearbySellers from "./components/sellers/page";
+import Nav from "./components/layout/Nav";
+import Banner from "./components/layout/Banner";
 import { Suspense } from "react";
-
-export default function Home() {
+import ProductCategories from "./components/layout/ProductCategories";
+import FeaturedProduct from "./components/layout/FeaturedProduct";
+import { headers } from "next/headers";
+import FeaturedSellers from "./components/layout/FeaturedSellers";
+import FrameMotion from "./components/motion/FrameMotion";
+import GlobalLoader from "./loading";
+export default async function Home() {
+  const isMobile = (await headers()).get('x-is-mobile');
   return (
-    <div>
-      <Suspense fallback={<p>loading...</p>}>
+    <>
+      {/* <GlobalLoader /> */}
+      <Suspense>
+        <Nav />
+      </Suspense>
+
+      <Suspense>
         <Banner />
       </Suspense>
-      <Suspense fallback={<p>loading...</p>}>
-        <CategoriesSection />
+      <div className="p-5 text-center content-center text-4xl font-black">
+        <FrameMotion>
+          Discover Products
+        </FrameMotion>
+
+      </div>
+      <Suspense>
+        <ProductCategories />
       </Suspense>
-      <Suspense fallback={<p>loading...</p>}>
-        <FeaturedProducts />
+      <Suspense>
+        <FeaturedProduct />
       </Suspense>
-      <Suspense fallback={<p>loading...</p>}>
-        <NearbySellers />
+
+      <Suspense>
+        <FeaturedSellers />
       </Suspense>
-    </div>
+
+      {
+        isMobile ? <div className="mb-20"></div> : <></>
+      }
+
+    </>
   );
 }

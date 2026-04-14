@@ -1,5 +1,5 @@
 {
-  "name": "jwt",
+  "name": "rem-commerce",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,10 +9,20 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "jose": "^6.2.2",
-    "next": "16.2.2",
+    "@clerk/nextjs": "^7.0.12",
+    "@fortawesome/fontawesome-svg-core": "^7.2.0",
+    "@fortawesome/free-brands-svg-icons": "^7.2.0",
+    "@fortawesome/free-regular-svg-icons": "^7.2.0",
+    "@fortawesome/free-solid-svg-icons": "^7.2.0",
+    "@fortawesome/react-fontawesome": "^3.3.0",
+    "@supabase-js/source": "github:supabase/supabase-js",
+    "@supabase/supabase-js": "^2.103.0",
+    "framer-motion": "^12.38.0",
+    "next": "16.2.3",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-hot-toast": "^2.6.0",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -21,7 +31,7 @@
     "@types/react-dom": "^19",
     "daisyui": "^5.5.19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.2",
+    "eslint-config-next": "16.2.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
